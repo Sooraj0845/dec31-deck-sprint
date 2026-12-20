@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 620" width="1280" height="620" role="img" aria-labelledby="title-ba desc-ba">
+  <title id="title-ba">Before and After Pitch Deck Slide Redesign — KartaOps B2B SaaS Example</title>
+  <desc id="desc-ba">Comparison showing a cluttered text-heavy founder slide transformed into an executive 16:9 investor slide with KPI cards and ARR growth chart.</desc>
+
+  <defs>
+    <linearGradient id="bgCanvas" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <linearGradient id="afterBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#09111E"/>
+      <stop offset="100%" stop-color="#0F1D32"/>
+    </linearGradient>
+    <linearGradient id="barGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#14B8A6"/>
+      <stop offset="100%" stop-color="#0F766E"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#020617" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <!-- Outer Frame -->
+  <rect x="0" y="0" width="1280" height="620" rx="18" fill="url(#bgCanvas)"/>
+
+  <!-- Top Header Strip -->
+  <rect x="24" y="20" width="1232" height="54" rx="10" fill="#111C30" stroke="#23324D" stroke-width="1"/>
+  <circle cx="48" cy="47" r="6" fill="#EF4444"/>
+  <circle cx="68" cy="47" r="6" fill="#F59E0B"/>
+  <circle cx="88" cy="47" r="6" fill="#10B981"/>
+  <text x="114" y="52" fill="#E2E8F0" font-family="'Segoe UI', system-ui, sans-serif" font-size="14" font-weight="600">PITCH DECK REDESIGN SPECIMEN · SLIDE 06 (TRACTION &amp; UNIT ECONOMICS)</text>
+  <rect x="1002" y="32" width="234" height="30" rx="15" fill="#134E4A" stroke="#14B8A6" stroke-width="1"/>
+  <text x="1119" y="52" text-anchor="middle" fill="#99F6E4" font-family="'Segoe UI', system-ui, sans-serif" font-size="12" font-weight="700">16:9 CANVA FREE-SAFE COPY</text>
+
+  <!-- BEFORE LABEL -->
+  <rect x="34" y="96" width="186" height="28" rx="6" fill="#7F1D1D" stroke="#EF4444" stroke-width="1"/>
+  <text x="127" y="115" text-anchor="middle" fill="#FECACA" font-family="'Segoe UI', system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="0.6">BEFORE · RAW DRAFT</text>
+  <text x="234" y="115" fill="#94A3B8" font-family="'Segoe UI', system-ui, sans-serif" font-size="12">Wall of text · No visual hierarchy</text>
+
+  <!-- BEFORE SLIDE CARD (16:9 proportion ~ 530x300) -->
+  <g filter="url(#cardShadow)">
+    <rect x="34" y="136" width="530" height="350" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+    <!-- Messy default header -->
+    <rect x="34" y="136" width="530" height="44" rx="10" fill="#E2E8F0"/>
+    <rect x="34" y="168" width="530" height="12" fill="#E2E8F0"/>
+    <text x="54" y="165" fill="#334155" font-family="Georgia, serif" font-size="17" font-weight="700">Our Traction and Revenue Numbers So Far</text>
+
+    <!-- Dense bullet wall -->
+    <text x="54" y="206" fill="#475569" font-family="'Segoe UI', sans-serif" font-size="12">• Started building KartaOps workflow automation in June 2026.</text>
+    <text x="54" y="229" fill="#475569" font-family="'Segoe UI', sans-serif" font-size="12">• Revenue grew from Rs 2.0L MRR in July to Rs 14.5L MRR in Dec.</text>
+    <text x="54" y="252" fill="#475569" font-family="'Segoe UI', sans-serif" font-size="12">• Currently serving 42 paying B2B SME &amp; mid-market teams in India.</text>
+    <text x="54" y="275" fill="#475569" font-family="'Segoe UI', sans-serif" font-size="12">• Customer acquisition cost (CAC) is around Rs 18,000 per account.</text>
+    <text x="54" y="298" fill="#475569" font-family="'Segoe UI', sans-serif" font-size="12">• Lifetime value (LTV) estimated at Rs 1,60,000 with 4% monthly churn.</text>
+    <text x="54" y="321" fill="#475569" font-family="'Segoe UI', sans-serif" font-size="12">• Payback period is approx 2.1 months on annual prepaid contracts.</text>
+    <text x="54" y="344" fill="#475569" font-family="'Segoe UI', sans-serif" font-size="12">• Pipeline has 19 qualified demos scheduled for Q1 2027 expansion.</text>
+
+    <!-- Cramped plain table -->
+    <rect x="54" y="366" width="490" height="92" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1"/>
+    <line x1="54" y1="396" x2="544" y2="396" stroke="#CBD5E1" stroke-width="1"/>
+    <line x1="54" y1="426" x2="544" y2="426" stroke="#CBD5E1" stroke-width="1"/>
+    <line x1="176" y1="366" x2="176" y2="458" stroke="#CBD5E1" stroke-width="1"/>
+    <line x1="298" y1="366" x2="298" y2="458" stroke="#CBD5E1" stroke-width="1"/>
+    <line x1="420" y1="366" x2="420" y2="458" stroke="#CBD5E1" stroke-width="1"/>
+    <text x="64" y="386" fill="#334155" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="700">Month</text>
+    <text x="186" y="386" fill="#334155" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="700">Jul</text>
+    <text x="308" y="386" fill="#334155" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="700">Sep</text>
+    <text x="430" y="386" fill="#334155" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="700">Dec</text>
+    <text x="64" y="416" fill="#64748B" font-family="'Segoe UI', sans-serif" font-size="11">MRR (INR)</text>
+    <text x="186" y="416" fill="#64748B" font-family="'Segoe UI', sans-serif" font-size="11">2.0L</text>
+    <text x="308" y="416" fill="#64748B" font-family="'Segoe UI', sans-serif" font-size="11">6.4L</text>
+    <text x="430" y="416" fill="#64748B" font-family="'Segoe UI', sans-serif" font-size="11">14.5L</text>
+    <text x="64" y="446" fill="#64748B" font-family="'Segoe UI', sans-serif" font-size="11">Teams</text>
+    <text x="186" y="446" fill="#64748B" font-family="'Segoe UI', sans-serif" font-size="11">8</text>
+    <text x="308" y="446" fill="#64748B" font-family="'Segoe UI', sans-serif" font-size="11">21</text>
+    <text x="430" y="446" fill="#64748B" font-family="'Segoe UI', sans-serif" font-size="11">42</text>
+  </g>
+
+  <!-- Center Transformation Arrow -->
+  <g transform="translate(578, 265)">
+    <rect x="0" y="0" width="90" height="86" rx="12" fill="#131F35" stroke="#14B8A6" stroke-width="1.5"/>
+    <path d="M24 34 L54 34 M46 25 L56 34 L46 43" fill="none" stroke="#14B8A6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="45" y="61" text-anchor="middle" fill="#F8FAFC" font-family="'Segoe UI', system-ui, sans-serif" font-size="11" font-weight="700">48H SPRINT</text>
+    <text x="45" y="75" text-anchor="middle" fill="#5EEAD4" font-family="'Segoe UI', system-ui, sans-serif" font-size="10">REDESIGN</text>
+  </g>
+
+  <!-- AFTER LABEL -->
+  <rect x="682" y="96" width="212" height="28" rx="6" fill="#064E3B" stroke="#10B981" stroke-width="1"/>
+  <text x="788" y="115" text-anchor="middle" fill="#A7F3D0" font-family="'Segoe UI', system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="0.6">AFTER · INVESTOR-READY</text>
+  <text x="908" y="115" fill="#94A3B8" font-family="'Segoe UI', system-ui, sans-serif" font-size="12">Scanned in 5 seconds · High contrast</text>
+
+  <!-- AFTER SLIDE CARD (16:9 proportion ~ 564x350) -->
+  <g filter="url(#cardShadow)">
+    <rect x="682" y="136" width="564" height="350" rx="10" fill="url(#afterBg)" stroke="#14B8A6" stroke-width="1.5"/>
+
+    <!-- Eyebrow + Slide Index -->
+    <text x="708" y="166" fill="#2DD4BF" font-family="'Segoe UI', system-ui, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.2">TRACTION &amp; UNIT ECONOMICS · DEC 2026</text>
+    <text x="1220" y="166" text-anchor="end" fill="#64748B" font-family="'Segoe UI', system-ui, sans-serif" font-size="10.5" font-weight="600">06 / 12</text>
+
+    <!-- Strong Takeaway Headline -->
+    <text x="708" y="196" fill="#F8FAFC" font-family="'Segoe UI', system-ui, sans-serif" font-size="20" font-weight="800">7.2× MRR Growth in 6 Months With 8.9× LTV:CAC</text>
+
+    <!-- 3 Hero KPI Cards -->
+    <rect x="708" y="214" width="164" height="82" rx="8" fill="#132238" stroke="#1E3A5F" stroke-width="1"/>
+    <text x="722" y="234" fill="#94A3B8" font-family="'Segoe UI', system-ui, sans-serif" font-size="10" font-weight="700">DEC 2026 MRR</text>
+    <text x="722" y="264" fill="#2DD4BF" font-family="'Segoe UI', system-ui, sans-serif" font-size="26" font-weight="800">₹14.5L</text>
+    <text x="722" y="283" fill="#CBD5E1" font-family="'Segoe UI', system-ui, sans-serif" font-size="10.5">₹1.74 Cr ARR run-rate</text>
+
+    <rect x="882" y="214" width="164" height="82" rx="8" fill="#132238" stroke="#1E3A5F" stroke-width="1"/>
+    <text x="896" y="234" fill="#94A3B8" font-family="'Segoe UI', system-ui, sans-serif" font-size="10" font-weight="700">LTV : CAC RATIO</text>
+    <text x="896" y="264" fill="#38BDF8" font-family="'Segoe UI', system-ui, sans-serif" font-size="26" font-weight="800">8.9×</text>
+    <text x="896" y="283" fill="#CBD5E1" font-family="'Segoe UI', system-ui, sans-serif" font-size="10.5">2.1 mo CAC payback</text>
+
+    <rect x="1056" y="214" width="164" height="82" rx="8" fill="#132238" stroke="#1E3A5F" stroke-width="1"/>
+    <text x="1070" y="234" fill="#94A3B8" font-family="'Segoe UI', system-ui, sans-serif" font-size="10" font-weight="700">ACTIVE B2B TEAMS</text>
+    <text x="1070" y="264" fill="#F8FAFC" font-family="'Segoe UI', system-ui, sans-serif" font-size="26" font-weight="800">42</text>
+    <text x="1070" y="283" fill="#34D399" font-family="'Segoe UI', system-ui, sans-serif" font-size="10.5">96% monthly retention</text>
+
+    <!-- Chart Area Left + Insights Right -->
+    <rect x="708" y="310" width="326" height="154" rx="8" fill="#0E1A2E" stroke="#1E293B" stroke-width="1"/>
+    <text x="724" y="330" fill="#CBD5E1" font-family="'Segoe UI', system-ui, sans-serif" font-size="10.5" font-weight="700">MONTHLY RECURRING REVENUE (₹ LAKHS)</text>
+
+    <!-- Grid lines -->
+    <line x1="726" y1="354" x2="1016" y2="354" stroke="#1E293B" stroke-width="1" stroke-dasharray="3 3"/>
+    <line x1="726" y1="392" x2="1016" y2="392" stroke="#1E293B" stroke-width="1" stroke-dasharray="3 3"/>
+    <line x1="726" y1="432" x2="1016" y2="432" stroke="#334155" stroke-width="1"/>
+
+    <!-- Bars (Jul -> Dec) -->
+    <rect x="738" y="416" width="28" height="16" rx="3" fill="#1E3A5F"/>
+    <text x="752" y="446" text-anchor="middle" fill="#64748B" font-family="'Segoe UI', sans-serif" font-size="9.5">Jul</text>
+
+    <rect x="784" y="404" width="28" height="28" rx="3" fill="#1E4B6E"/>
+    <text x="798" y="446" text-anchor="middle" fill="#64748B" font-family="'Segoe UI', sans-serif" font-size="9.5">Aug</text>
+
+    <rect x="830" y="388" width="28" height="44" rx="3" fill="#0F766E"/>
+    <text x="844" y="446" text-anchor="middle" fill="#64748B" font-family="'Segoe UI', sans-serif" font-size="9.5">Sep</text>
+
+    <rect x="876" y="372" width="28" height="60" rx="3" fill="#0D9488"/>
+    <text x="890" y="446" text-anchor="middle" fill="#64748B" font-family="'Segoe UI', sans-serif" font-size="9.5">Oct</text>
+
+    <rect x="922" y="356" width="28" height="76" rx="3" fill="#14B8A6"/>
+    <text x="936" y="446" text-anchor="middle" fill="#64748B" font-family="'Segoe UI', sans-serif" font-size="9.5">Nov</text>
+
+    <rect x="968" y="338" width="32" height="94" rx="4" fill="url(#barGrad)"/>
+    <text x="984" y="332" text-anchor="middle" fill="#5EEAD4" font-family="'Segoe UI', sans-serif" font-size="10" font-weight="800">14.5L</text>
+    <text x="984" y="446" text-anchor="middle" fill="#E2E8F0" font-family="'Segoe UI', sans-serif" font-size="9.5" font-weight="700">Dec</text>
+
+    <!-- Right Takeaway Box -->
+    <rect x="1046" y="310" width="174" height="154" rx="8" fill="#132238" stroke="#1E3A5F" stroke-width="1"/>
+    <text x="1060" y="332" fill="#2DD4BF" font-family="'Segoe UI', system-ui, sans-serif" font-size="10.5" font-weight="700">KEY DRIVERS</text>
+    <circle cx="1066" cy="356" r="3" fill="#14B8A6"/>
+    <text x="1076" y="360" fill="#E2E8F0" font-family="'Segoe UI', sans-serif" font-size="11">₹18K blended CAC</text>
+    <circle cx="1066" cy="382" r="3" fill="#14B8A6"/>
+    <text x="1076" y="386" fill="#E2E8F0" font-family="'Segoe UI', sans-serif" font-size="11">₹1.6L avg LTV</text>
+    <circle cx="1066" cy="408" r="3" fill="#38BDF8"/>
+    <text x="1076" y="412" fill="#E2E8F0" font-family="'Segoe UI', sans-serif" font-size="11">19 Q1 demos booked</text>
+    <rect x="1060" y="428" width="146" height="24" rx="5" fill="#0F766E"/>
+    <text x="1133" y="444" text-anchor="middle" fill="#FFFFFF" font-family="'Segoe UI', sans-serif" font-size="10" font-weight="700">SEED ROUND OPEN</text>
+  </g>
+
+  <!-- Bottom Verification Footer -->
+  <rect x="24" y="516" width="1232" height="80" rx="12" fill="#111C30" stroke="#23324D" stroke-width="1"/>
+  <text x="50" y="548" fill="#F8FAFC" font-family="'Segoe UI', system-ui, sans-serif" font-size="14" font-weight="700">Why Founders Convert Faster With This Structure:</text>
+  <text x="50" y="574" fill="#94A3B8" font-family="'Segoe UI', system-ui, sans-serif" font-size="13">1. Headline states the exact investor takeaway  ·  2. Max 40 words per slide  ·  3. Built with 100% Canva Free fonts &amp; vectors (zero client paywalls)</text>
+  <rect x="1038" y="536" width="198" height="40" rx="8" fill="#14B8A6"/>
+  <text x="1137" y="561" text-anchor="middle" fill="#042F2E" font-family="'Segoe UI', system-ui, sans-serif" font-size="13" font-weight="800">12-SLIDE DECK · ₹2,500</text>
+</svg>
