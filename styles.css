@@ -612,6 +612,28 @@ section {
 }
 
 /* Pricing & Offer Grid */
+.template-bundle-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.template-card {
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(155deg, rgba(17, 26, 44, 0.96), rgba(9, 13, 24, 0.98));
+  border: 1px solid rgba(227, 184, 104, 0.34);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-card);
+}
+
+.template-card.bundle-best {
+  border-color: var(--gold);
+  background: linear-gradient(155deg, rgba(227, 184, 104, 0.12), rgba(11, 17, 30, 0.98) 48%);
+  box-shadow: 0 0 0 1px rgba(227, 184, 104, 0.25), 0 24px 50px -24px rgba(227, 184, 104, 0.28);
+}
+
 .offer-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -990,7 +1012,8 @@ footer {
 
   .pay-box,
   .compare-grid,
-  .brief-grid {
+  .brief-grid,
+  .template-bundle-grid {
     grid-template-columns: 1fr;
   }
 
