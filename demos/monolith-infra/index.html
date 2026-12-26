@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MONOLITH INFRA — Commercial &amp; Industrial B2B Construction</title>
+  <meta name="description" content="Structural engineering, Grade-A commercial towers, and turnkey industrial parks engineered for institutional B2B developers across India." />
+  <style>
+    :root {
+      --bg: #0a0c10;
+      --bg-panel: #11151d;
+      --bg-stone: #ebe7de;
+      --ink: #f4f3ef;
+      --ink-dark: #101318;
+      --ink-muted: #9aa3b2;
+      --copper: #e07a2f;
+      --copper-bright: #f59e0b;
+      --grid-line: rgba(255, 255, 255, 0.06);
+      --border: rgba(255, 255, 255, 0.13);
+      --font-sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 64px 64px;
+      color: var(--ink);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: min(1240px, 92vw);
+      margin: 0 auto;
+    }
+
+    /* Architectural Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(10, 12, 16, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.9rem 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+    }
+
+    .brand-cube {
+      width: 30px;
+      height: 30px;
+      border: 2px solid var(--copper);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--copper-bright);
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.35rem;
+      font-size: 0.84rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .nav a {
+      color: var(--ink-muted);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.16s ease;
+    }
+
+    .nav a:hover { color: var(--ink); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.78rem 1.35rem;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.86rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn-copper {
+      background: var(--copper);
+      color: #0b0d10;
+    }
+
+    .btn-copper:hover { background: var(--copper-bright); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--ink);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover { border-color: var(--copper); color: var(--copper-bright); }
+
+    /* Hero Stage with Live 3D Wireframe Elevation */
+    .hero {
+      padding: 3.5rem 0 4rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.95fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .spec-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--copper-bright);
+      padding: 0.35rem 0.75rem;
+      border: 1px solid rgba(224, 122, 47, 0.45);
+      background: rgba(224, 122, 47, 0.08);
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 {
+      margin: 0 0 1rem;
+      font-size: clamp(2.35rem, 4.9vw, 4rem);
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .hero h1 span { color: var(--copper-bright); }
+
+    .hero-lead {
+      font-size: 1.06rem;
+      color: #c2c8d4;
+      max-width: 56ch;
+      margin-bottom: 1.8rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-bottom: 2.2rem;
+    }
+
+    .kpi-band {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--border);
+      border-left: 1px solid var(--border);
+    }
+
+    .kpi-cell {
+      padding: 1rem;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: rgba(17, 21, 29, 0.75);
+    }
+
+    .kpi-cell strong {
+      display: block;
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+
+    .kpi-cell span {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--ink-muted);
+    }
+
+    /* Interactive Structural Canvas Frame */
+    .canvas-stage {
+      position: relative;
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, #0e131c 0%, #07090d 100%);
+      padding: 1rem;
+    }
+
+    .canvas-hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 0.75rem;
+    }
+
+    .canvas-hud b { color: var(--copper-bright); }
+
+    #trussCanvas {
+      width: 100%;
+      height: 360px;
+      display: block;
+      cursor: crosshair;
+    }
+
+    .view-switch {
+      display: flex;
+      gap: 0.45rem;
+      margin-top: 0.75rem;
+    }
+
+    .view-btn {
+      flex: 1;
+      padding: 0.55rem 0.6rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border: 1px solid var(--border);
+      background: #0a0d13;
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+
+    .view-btn.is-active {
+      background: var(--copper);
+      color: #0b0d10;
+      border-color: var(--copper);
+      font-weight: 800;
+    }
+
+    /* Editorial Stone Section: Commercial Typologies */
+    .stone-band {
+      background: var(--bg-stone);
+      color: var(--ink-dark);
+      padding: 4.5rem 0;
+    }
+
+    .band-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #b45309;
+      margin-bottom: 0.45rem;
+    }
+
+    .stone-band h2 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(1.75rem, 3.2vw, 2.65rem);
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      text-transform: uppercase;
+    }
+
+    .typology-layout {
+      display: grid;
+      grid-template-columns: 0.85fr 1.25fr;
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .typo-tabs {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .typo-tab {
+      text-align: left;
+      padding: 1.15rem 1.2rem;
+      border: 1px solid rgba(16, 19, 24, 0.18);
+      background: rgba(255, 255, 255, 0.55);
+      color: var(--ink-dark);
+      cursor: pointer;
+      font-family: inherit;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .typo-tab:hover { background: #ffffff; }
+
+    .typo-tab.is-active {
+      background: var(--ink-dark);
+      color: var(--ink);
+      border-color: var(--ink-dark);
+    }
+
+    .typo-tab small {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--copper);
+      margin-bottom: 0.25rem;
+    }
+
+    .typo-tab strong {
+      display: block;
+      font-size: 1.08rem;
+    }
+
+    .typo-detail {
+      background: #101318;
+      color: var(--ink);
+      padding: 2rem;
+      border: 1px solid #262c36;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1.25rem;
+      font-size: 0.9rem;
+    }
+
+    .spec-table td {
+      padding: 0.7rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .spec-table td:first-child {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+    }
+
+    .spec-table td:last-child {
+      text-align: right;
+      font-weight: 700;
+      color: var(--copper-bright);
+    }
+
+    /* Engineering Matrix + Tender Estimator */
+    .dark-band {
+      padding: 4.5rem 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .rfp-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      padding: 2rem;
+      margin-top: 1.8rem;
+    }
+
+    .rfp-field { margin-bottom: 1rem; }
+
+    .rfp-field label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .rfp-field input,
+    .rfp-field select {
+      width: 100%;
+      padding: 0.72rem 0.85rem;
+      background: #090b0f;
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    .rfp-output {
+      background: #07090d;
+      border: 1px solid rgba(224, 122, 47, 0.45);
+      padding: 1.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      line-height: 1.65;
+      color: #e2e8f0;
+      white-space: pre-wrap;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.8rem 0;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid,
+      .typology-layout,
+      .rfp-box {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .kpi-band { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#">
+        <span class="brand-cube">MI</span>
+        <span>MONOLITH INFRA</span>
+      </a>
+      <nav class="nav">
+        <a href="#typologies">Commercial Typologies</a>
+        <a href="#rfp">Pre-Qualification Estimator</a>
+        <a class="btn btn-copper" href="#rfp">Request BOQ Desk</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="spec-tag">B2B Commercial EPC · Grade-A Structural Delivery</div>
+          <h1>We Engineer <span>Landmark</span> Commercial Skylines.</h1>
+          <p class="hero-lead">
+            Turnkey structural concrete, pre-engineered steel spans, and MEP execution for institutional REITs, Grade-A IT campuses, and industrial logistics parks. Built on zero-delay milestone telemetry.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-copper" href="#rfp">Configure Tender Scope</a>
+            <a class="btn btn-outline" href="#typologies">Inspect Structural Specs ↓</a>
+          </div>
+          <div class="kpi-band">
+            <div class="kpi-cell">
+              <strong>₹480+ Cr</strong>
+              <span>Commercial EPC Executed</span>
+            </div>
+            <div class="kpi-cell">
+              <strong>2.8M Sq. Ft.</strong>
+              <span>Grade-A Concrete &amp; Steel</span>
+            </div>
+            <div class="kpi-cell">
+              <strong>99.2%</strong>
+              <span>On-Schedule Milestones</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="canvas-stage">
+          <div class="canvas-hud">
+            <span>STRUCTURAL BIM WIREFRAME // <b>MOVE POINTER TO ORBIT</b></span>
+            <span id="hudMode">ELEVATION: WIREFRAME</span>
+          </div>
+          <canvas id="trussCanvas" width="540" height="360"></canvas>
+          <div class="view-switch">
+            <button type="button" class="view-btn is-active" data-mode="wireframe">3D Tower Elevation</button>
+            <button type="button" class="view-btn" data-mode="grid">Seismic Load Grid</button>
+            <button type="button" class="view-btn" data-mode="core">Shear Core Stress</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stone-band" id="typologies">
+      <div class="container">
+        <div class="band-kicker">B2B Structural Capabilities</div>
+        <h2>Institutional Asset Typologies Built to Spec</h2>
+        <p style="max-width: 66ch; margin: 0; color: #3f4754;">
+          Designed specifically to give corporate procurement heads, institutional funds, and industrial directors immediate technical confidence.
+        </p>
+
+        <div class="typology-layout">
+          <div class="typo-tabs" role="tablist">
+            <button type="button" class="typo-tab is-active" data-typo="it">
+              <small>Typology 01 · High-Rise Shell &amp; Core</small>
+              <strong>Grade-A IT Parks &amp; Corporate Towers</strong>
+            </button>
+            <button type="button" class="typo-tab" data-typo="warehouse">
+              <small>Typology 02 · Wide-Span PEB &amp; FM2 Floors</small>
+              <strong>Grade-A Logistics &amp; Cold-Chain Hubs</strong>
+            </button>
+            <button type="button" class="typo-tab" data-typo="retail">
+              <small>Typology 03 · Post-Tensioned Structural Slabs</small>
+              <strong>Commercial Malls &amp; Luxury Hospitality</strong>
+            </button>
+          </div>
+
+          <div class="typo-detail">
+            <div>
+              <div class="band-kicker" style="color: var(--copper-bright);" id="typoTag">TYPOLOGY 01 // HIGH-RISE SHELL &amp; CORE</div>
+              <h3 style="margin: 0 0 0.7rem; font-size: 1.65rem;" id="typoTitle">Grade-A IT Parks &amp; Corporate Towers</h3>
+              <p style="color: #cbd5e1; margin: 0;" id="typoDesc">
+                Post-tensioned flat slabs allowing column-free 12m commercial bays, double-glazed facade anchorage, and LEED Platinum core readiness.
+              </p>
+            </div>
+            <table class="spec-table">
+              <tbody>
+                <tr><td>Typical Floor Plate</td><td id="specPlate">32,000 – 65,000 Sq. Ft.</td></tr>
+                <tr><td>Slab &amp; Frame System</td><td id="specFrame">M60 Post-Tensioned RCC + Jump Formwork</td></tr>
+                <tr><td>Handover Pace</td><td id="specPace">14 Days / Slab Cycle</td></tr>
+                <tr><td>Compliance Benchmark</td><td id="specComp">IS-1893 Seismic Zone IV + IGBC Gold</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="dark-band" id="rfp">
+      <div class="container">
+        <div class="band-kicker" style="color: var(--copper-bright);">Instant Procurement Telemetry</div>
+        <h2 style="margin: 0 0 0.5rem; font-size: clamp(1.7rem, 3vw, 2.5rem); text-transform: uppercase;">Interactive B2B Tender &amp; Schedule Estimator</h2>
+        <p style="margin: 0; color: var(--ink-muted); max-width: 68ch;">
+          Concept prototype crafted by Sooraj Studio to show how a custom, non-template B2B commercial construction web application replaces static brochures.
+        </p>
+
+        <div class="rfp-box">
+          <div>
+            <div class="rfp-field">
+              <label for="rfpScope">Project Typology</label>
+              <select id="rfpScope">
+                <option value="it">Grade-A Corporate Tower (Shell &amp; Core)</option>
+                <option value="warehouse">Industrial / Logistics PEB Park</option>
+                <option value="turnkey">Turnkey Commercial + MEP Package</option>
+              </select>
+            </div>
+            <div class="rfp-field">
+              <label for="rfpSqft">Built-Up Area (Sq. Ft.)</label>
+              <input id="rfpSqft" type="number" value="150000" min="10000" step="5000" />
+            </div>
+            <div class="rfp-field">
+              <label for="rfpCity">Project Corridor / City</label>
+              <input id="rfpCity" type="text" value="NCR / Bengaluru / Pune" />
+            </div>
+          </div>
+          <div>
+            <div class="rfp-output" id="rfpOutput"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>MONOLITH INFRA · CONCEPT SPECIMEN BY SOORAJ STUDIO</span>
+      <span><a href="https://sooraj0845.github.io/dec31-deck-sprint/" style="color: var(--copper-bright); text-decoration: none;">Canva Portfolio</a> · <a href="https://portfolio-sooraj-c86d.vercel.app" style="color: var(--copper-bright); text-decoration: none;">Web Portfolio</a></span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // Interactive 3D Rotating Architectural Tower Canvas
+      const canvas = document.getElementById("trussCanvas");
+      const ctx = canvas.getContext("2d");
+      const hudMode = document.getElementById("hudMode");
+      let angleY = 0.55;
+      let tiltX = 0.28;
+      let autoSpin = true;
+      let mode = "wireframe";
+
+      canvas.addEventListener("mousemove", function (e) {
+        const rect = canvas.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width - 0.5;
+        const ny = (e.clientY - rect.top) / rect.height - 0.5;
+        autoSpin = false;
+        angleY = nx * 2.6;
+        tiltX = 0.24 + ny * 0.65;
+      });
+      canvas.addEventListener("mouseleave", function () { autoSpin = true; });
+
+      document.querySelectorAll(".view-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll(".view-btn").forEach(function (b) { b.classList.remove("is-active"); });
+          btn.classList.add("is-active");
+          mode = btn.getAttribute("data-mode");
+          hudMode.textContent = "ELEVATION: " + mode.toUpperCase();
+        });
+      });
+
+      function project(x, y, z) {
+        const cy = Math.cos(angleY), sy = Math.sin(angleY);
+        const cx = Math.cos(tiltX), sx = Math.sin(tiltX);
+        const rx = x * cy - z * sy;
+        const rz = x * sy + z * cy;
+        const ry = y * cx - rz * sx;
+        const fz = y * sx + rz * cx;
+        const scale = 420 / (520 + fz);
+        return { x: canvas.width * 0.5 + rx * scale, y: canvas.height * 0.54 + ry * scale, z: fz };
+      }
+
+      function drawTower() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        if (autoSpin) angleY += 0.008;
+
+        // Ground datum grid
+        ctx.strokeStyle = "rgba(255,255,255,0.08)";
+        ctx.lineWidth = 1;
+        for (let g = -120; g <= 120; g += 40) {
+          const p1 = project(g, 110, -120), p2 = project(g, 110, 120);
+          ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
+          const q1 = project(-120, 110, g), q2 = project(120, 110, g);
+          ctx.beginPath(); ctx.moveTo(q1.x, q1.y); ctx.lineTo(q2.x, q2.y); ctx.stroke();
+        }
+
+        const levels = 7;
+        for (let i = 0; i <= levels; i++) {
+          const y = 110 - i * 32;
+          const w = i >= 5 ? 46 : 72;
+          const d = i >= 5 ? 46 : 56;
+          const pts = [
+            project(-w, y, -d), project(w, y, -d),
+            project(w, y, d), project(-w, y, d)
+          ];
+
+          ctx.strokeStyle = (i === levels || mode === "core")
+            ? "rgba(245, 158, 11, 0.92)"
+            : (mode === "grid" ? "rgba(56, 189, 248, 0.72)" : "rgba(244, 243, 239, 0.78)");
+          ctx.lineWidth = (i === 0 || i === levels) ? 2 : 1.1;
+
+          ctx.beginPath();
+          ctx.moveTo(pts[0].x, pts[0].y);
+          pts.slice(1).forEach(function (p) { ctx.lineTo(p.x, p.y); });
+          ctx.closePath();
+          ctx.stroke();
+
+          if (i < levels) {
+            const ny = 110 - (i + 1) * 32;
+            const nw = (i + 1) >= 5 ? 46 : 72;
+            const nd = (i + 1) >= 5 ? 46 : 56;
+            const topPts = [
+              project(-nw, ny, -nd), project(nw, ny, -nd),
+              project(nw, ny, nd), project(-nw, ny, nd)
+            ];
+            for (let c = 0; c < 4; c++) {
+              ctx.strokeStyle = "rgba(224, 122, 47, 0.78)";
+              ctx.beginPath();
+              ctx.moveTo(pts[c].x, pts[c].y);
+              ctx.lineTo(topPts[c].x, topPts[c].y);
+              ctx.stroke();
+
+              if (mode === "grid") {
+                const next = (c + 1) % 4;
+                ctx.strokeStyle = "rgba(56, 189, 248, 0.25)";
+                ctx.beginPath();
+                ctx.moveTo(pts[c].x, pts[c].y);
+                ctx.lineTo(topPts[next].x, topPts[next].y);
+                ctx.stroke();
+              }
+            }
+          }
+        }
+
+        // Core shaft when active
+        if (mode === "core") {
+          const cw = 20;
+          const b = [project(-cw, 110, -cw), project(cw, 110, -cw), project(cw, 110, cw), project(-cw, 110, cw)];
+          const t = [project(-cw, -135, -cw), project(cw, -135, -cw), project(cw, -135, cw), project(-cw, -135, cw)];
+          ctx.strokeStyle = "#f43f5e";
+          ctx.lineWidth = 2;
+          for (let k = 0; k < 4; k++) {
+            ctx.beginPath(); ctx.moveTo(b[k].x, b[k].y); ctx.lineTo(t[k].x, t[k].y); ctx.stroke();
+          }
+        }
+
+        requestAnimationFrame(drawTower);
+      }
+      drawTower();
+
+      // Commercial Typologies Data Switcher
+      const specs = {
+        it: {
+          tag: "TYPOLOGY 01 // HIGH-RISE SHELL & CORE",
+          title: "Grade-A IT Parks & Corporate Towers",
+          desc: "Post-tensioned flat slabs allowing column-free 12m commercial bays, double-glazed facade anchorage, and LEED Platinum core readiness.",
+          plate: "32,000 – 65,000 Sq. Ft.",
+          frame: "M60 Post-Tensioned RCC + Jump Formwork",
+          pace: "14 Days / Slab Cycle",
+          comp: "IS-1893 Seismic Zone IV + IGBC Gold"
+        },
+        warehouse: {
+          tag: "TYPOLOGY 02 // WIDE-SPAN INDUSTRIAL PEB",
+          title: "Grade-A Logistics & Cold-Chain Hubs",
+          desc: "Super-flat laser-screeded FM2 warehouse slabs engineered for 8-ton racking loads, dock levelers, and 15m clear eave height.",
+          plate: "1,20,000 – 4,50,000 Sq. Ft.",
+          frame: "Tapered PEB Portal + FM2 Fiber Slab",
+          pace: "110 Days Structural Dry-In",
+          comp: "NFPA Fire Hydrant Loop + LEED Silver"
+        },
+        retail: {
+          tag: "TYPOLOGY 03 // COMMERCIAL SHELL & ATRIUM",
+          title: "Commercial Malls & Luxury Hospitality",
+          desc: "Long-span atrium trusses, deep triple-basement diaphragm walls, and high-tonnage HVAC chiller plant structural integration.",
+          plate: "45,000 – 90,000 Sq. Ft.",
+          frame: "Diaphragm Wall + Composite Steel Deck",
+          pace: "18 Days / Floor Cycle",
+          comp: "NBC Fire Norms + Acoustic Glazing"
+        }
+      };
+
+      document.querySelectorAll(".typo-tab").forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          document.querySelectorAll(".typo-tab").forEach(function (t) { t.classList.remove("is-active"); });
+          tab.classList.add("is-active");
+          const item = specs[tab.getAttribute("data-typo")];
+          document.getElementById("typoTag").textContent = item.tag;
+          document.getElementById("typoTitle").textContent = item.title;
+          document.getElementById("typoDesc").textContent = item.desc;
+          document.getElementById("specPlate").textContent = item.plate;
+          document.getElementById("specFrame").textContent = item.frame;
+          document.getElementById("specPace").textContent = item.pace;
+          document.getElementById("specComp").textContent = item.comp;
+        });
+      });
+
+      // Interactive B2B Tender Estimator
+      const rfpScope = document.getElementById("rfpScope");
+      const rfpSqft = document.getElementById("rfpSqft");
+      const rfpCity = document.getElementById("rfpCity");
+      const rfpOutput = document.getElementById("rfpOutput");
+
+      function updateEstimate() {
+        const scope = rfpScope.value;
+        const sqft = Math.max(10000, parseInt(rfpSqft.value || "150000", 10));
+        const rate = scope === "it" ? 2150 : scope === "warehouse" ? 1350 : 2850;
+        const cr = ((sqft * rate) / 10000000).toFixed(2);
+        const months = Math.max(6, Math.round(sqft / 22000) + (scope === "turnkey" ? 3 : 0));
+        const city = rfpCity.value.trim() || "Pan-India Corridor";
+
+        rfpOutput.textContent =
+          "PRE-QUALIFICATION BRIEF // LIVE OUTPUT\n" +
+          "------------------------------------------\n" +
+          "CORRIDOR      : " + city + "\n" +
+          "BUILT-UP AREA : " + sqft.toLocaleString("en-IN") + " Sq. Ft.\n" +
+          "BENCHMARK RATE: INR " + rate.toLocaleString("en-IN") + " / Sq. Ft.\n" +
+          "EST. EPC CAPEX: INR " + cr + " Cr (Indicative)\n" +
+          "EST. SCHEDULE : " + months + " Months (Zero-Delay Telemetry)\n\n" +
+          "Custom B2B Demo by Sooraj Studio -> Ready to adapt to your company brand.";
+      }
+
+      [rfpScope, rfpSqft, rfpCity].forEach(function (el) {
+        el.addEventListener("input", updateEstimate);
+        el.addEventListener("change", updateEstimate);
+      });
+      updateEstimate();
+    })();
+  </script>
+</body>
+</html>
